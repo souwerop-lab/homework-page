@@ -1,0 +1,112 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Домашнее задание, образец страницы</title><meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Onest;font-weight:100 900;src:url(assets/fonts/Onest-cyr.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;src:url(assets/fonts/Onest-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Onest;font-weight:100 900;src:url(assets/fonts/Onest-latx.woff2);unicode-range:U+0100-024F}
+
+:root{--shell:#0d3a63;--shell2:#0a2f52;--ink:#0f2338;--mut:#55677a;--line:#d5dee8;--page:#f3f6fa;--blue:#1565c0;--pen:#c62f3b;--ok:#13734f;--mark:#ffe58a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--shell);color:var(--ink);font:400 17px/1.55 Onest,sans-serif;-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:264px 1fr;max-width:1440px;margin:0 auto;min-height:100vh}
+aside{padding:40px 28px;color:#b9cbdd;font-size:15px}
+aside a{display:block;padding:9px 0;color:inherit;text-decoration:none}aside a.on{color:#fff;font-weight:600}
+aside button{margin-top:56px;width:100%;height:44px;border:0;border-radius:6px;background:#1b84cc;color:#fff;font:600 13px Onest;letter-spacing:.02em}
+main{background:var(--page);padding:36px 56px 72px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:40px;font-weight:500;font-size:16px}
+.tabs a{padding:0 0 14px;color:var(--mut);text-decoration:none}.tabs a.on{color:var(--ink);box-shadow:inset 0 -3px var(--blue)}
+h1{font-weight:650;font-size:52px;line-height:1.06;letter-spacing:-.025em;max-width:15ch}
+.sub{font-size:20px;color:var(--mut);margin-top:14px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;margin:32px 0 48px}
+h2{font-weight:650;font-size:30px;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.plan{background:#fff;border-radius:14px;padding:32px 36px 30px}
+.plan h2{margin-bottom:6px}.plan>p{color:var(--mut);max-width:64ch}
+.curve{display:block;width:100%;height:auto;margin:22px 0 0}
+.steps{position:relative;height:64px;font-size:14px;color:var(--mut);line-height:1.25}
+.steps li{position:absolute;list-style:none;transform:translateX(-50%);text-align:center;width:82px}
+.steps b{display:block;color:var(--ink);font-size:18px;font-weight:650}
+.steps li:first-child b{color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;margin-top:22px;padding-top:24px;border-top:1px solid var(--line)}
+a.l{color:var(--blue)}
+.tg{display:flex;gap:24px;align-items:center;justify-content:space-between;margin:20px 0 64px;padding:20px 36px;background:#e3ecf6;border-radius:14px}
+.tg small{display:block;color:var(--mut);font-size:15px}
+.sw{flex:none;width:52px;height:30px;border:0;border-radius:15px;background:var(--ok);position:relative}.sw:after{content:"";position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}
+.after{font-weight:650;font-size:30px;line-height:1.15;letter-spacing:-.015em;margin-bottom:26px}
+section{display:grid;grid-template-columns:232px 1fr;gap:44px;padding:36px 0 44px;border-top:2px solid var(--ink)}
+section h2{font-size:25px}section header p{color:var(--mut);font-size:15px;margin-top:8px}
+.score{margin-top:22px;font-size:14px;color:var(--mut)}.score b{display:block;color:var(--ink);font-size:34px;font-weight:650;line-height:1.1;letter-spacing:-.02em}
+.rec{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}.rec:last-child{margin:0;border:0;padding:0}
+.rec p{font-size:20px;line-height:1.4;max-width:46ch}
+.ans{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ans label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid #9fb0c2;border-radius:8px;font-size:15px;line-height:1.3;background:#fff}
+.ans input{appearance:none;flex:none;width:18px;height:18px;border:2px solid #6c8197;border-radius:50%;margin:0}
+.ans input:checked{border:6px solid var(--ok)}.ans label:has(:checked){border-color:var(--ok);background:#e6f3ed;font-weight:600}
+.note{max-width:62ch;color:var(--mut)}
+.words{margin:22px 0 28px;padding:0}.words li{list-style:none;display:grid;grid-template-columns:210px 1fr;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.words b{font-size:23px;font-weight:600;letter-spacing:-.01em}.words span{font-size:18px;color:var(--mut)}
+.err{margin:22px 0 28px;padding:0}.err li{list-style:none;padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:center}
+.err s{color:var(--pen);text-decoration-thickness:2px;font-size:17px}.err b{grid-column:1;font-size:22px;font-weight:600;letter-spacing:-.01em}.err em{font-style:normal;font-weight:650;color:var(--ok)}
+.err small{grid-column:2;grid-row:1/3;color:var(--mut);font-size:14px}
+.gr{background:#fff;border-radius:14px;padding:26px 28px;margin-bottom:28px}.gr h3{font-size:22px;font-weight:650}.gr p{margin-top:8px;max-width:54ch}
+.gr i{display:block;font-style:normal;font-size:22px;font-weight:600;margin-top:12px}.gr mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:3px}
+.listen{display:inline-flex;align-items:center;gap:10px;margin-top:20px;height:44px;padding:0 18px;border:1px solid var(--blue);border-radius:8px;background:none;color:var(--blue);font:600 15px Onest}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.tc h3{font-size:18px;font-weight:650}.tc p{color:var(--mut);font-size:15px}.tc small{display:block;font-size:14px;color:var(--mut);margin:14px 0 14px}
+.tc button{width:100%;height:46px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:600 14px Onest;letter-spacing:.03em}
+.tc.t button{background:none;box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue)}
+.tot{border-top:2px solid var(--ink);padding-top:24px;font-size:20px;line-height:1.45;padding-right:max(0px,calc(100% - 640px))}
+.mob{display:none}
+@media(max-width:700px){
+ .app{display:block}aside{display:none}.mob{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 20px;color:#fff;font-weight:600;font-size:16px}
+ .mob i{width:22px;height:14px;border:solid #fff;border-width:2px 0}
+ main{padding:20px 20px 48px;border-radius:18px 18px 0 0}body{font-size:16px}
+ .tabs{gap:0;margin:0 0 28px;font-size:15px}.tabs a{flex:1;line-height:1.25;padding-right:12px}
+ h1{font-size:34px}.sub{font-size:17px}.intro,.two,.tests{grid-template-columns:1fr;gap:14px}.intro{margin:22px 0 32px}
+ .plan{margin:0 -20px;border-radius:0;padding:26px 20px}h2,.after{font-size:25px}.plan svg{display:none}
+ .steps{height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;padding:0;margin-top:20px;font-size:14px}
+ .steps li{position:static;transform:none;width:auto;text-align:left;border-top:3px solid var(--blue);padding-top:8px}
+ .tg{margin:0 -20px 40px;border-radius:0;padding:20px;align-items:flex-start}
+ section{grid-template-columns:1fr;gap:20px;padding:26px 0 34px}
+ section header{display:grid;grid-template-columns:1fr auto;gap:0 16px}section header h2{font-size:23px}section header p{grid-column:1/3}.score{margin:0;grid-row:1;grid-column:2;text-align:right}.score b{font-size:25px}
+ .listen{grid-column:1/3;justify-self:start;margin-top:14px}
+ .rec p{font-size:18px}.ans label{width:100%}.words li{grid-template-columns:1fr 1.1fr}.words b,.err b,.gr i{font-size:20px}.err li{grid-template-columns:1fr}.err small{grid-column:1;grid-row:auto}.gr{padding:20px}.tot{font-size:18px}
+}
+.sw:after{transition:right .18s}.sw[aria-checked=false]{background:#8a9bad}.sw[aria-checked=false]:after{right:26px}
+button,label,a{cursor:pointer}aside a{cursor:default}:focus-visible{outline:3px solid #7db4ee;outline-offset:2px}
+.tc button:hover{filter:brightness(.92)}.tabs a:hover{color:var(--ink)}
+</style></head><body>
+<div class="mob">Домашнее задание<i></i></div>
+<div class="app"><aside><a>Мой профиль</a><a>Бесплатное занятие</a><a class="on">Домашнее задание</a><a>Самостоятельные уроки</a><a>Реферальная система</a><a>Пригласить друзей</a><button>ВЫЙТИ ИЗ ПРОФИЛЯ</button></aside>
+<main>
+<nav class="tabs"><a class="on">Персональное домашнее задание</a><a href="#" id="t2">График запоминания</a></nav><p id="n2" hidden style="margin:-20px 0 32px;color:var(--mut)">Вторую страницу сделаю в том же виде, когда согласуем первую.</p>
+<h1>Персональное домашнее задание</h1><p class="sub">Ваши персональные ошибки — ваш личный план роста</p>
+<div class="intro"><p>У вас прошло занятие по английскому языку. Мы очень надеемся, что вам всё нравилось. Во время занятия ваш преподаватель не только обучал вас английскому, но и фиксировал все ваши ошибки в лексике и грамматике. Возможно, это были старые ошибки, которые до сих пор никто не исправлял, возможно, вы чего-то не знали, потому что невозможно знать всё на свете.</p>
+<p>Здесь собраны ваши уникальные персональные ошибки, характерные только для вас, и наша система обучения поможет их исправить. Если ошибок нет — вы просто молодец, вам остаётся только дальше развивать разговорные навыки. В разделе также есть рекомендации преподавателя.</p></div>
+<div class="plan"><h2>Как мы будем исправлять ошибки</h2><p>Согласно научным данным новую информацию нужно повторить:</p>
+<svg class="curve" viewBox="0 0 1000 150" aria-hidden="true"><path d="M50 14V150" stroke="#d5dee8"/><circle cx="50" cy="14" r="7" fill="#1565c0"/><path d="M150 14V150" stroke="#d5dee8"/><circle cx="150" cy="14" r="7" fill="#1565c0"/><path d="M260 14V150" stroke="#d5dee8"/><circle cx="260" cy="14" r="7" fill="#1565c0"/><path d="M385.0 14V150" stroke="#d5dee8"/><circle cx="385.0" cy="14" r="7" fill="#1565c0"/><path d="M515.0 14V150" stroke="#d5dee8"/><circle cx="515.0" cy="14" r="7" fill="#1565c0"/><path d="M650 14V150" stroke="#d5dee8"/><circle cx="650" cy="14" r="7" fill="#1565c0"/><path d="M795.0 14V150" stroke="#d5dee8"/><circle cx="795.0" cy="14" r="7" fill="#1565c0"/><path d="M950 14V150" stroke="#d5dee8"/><circle cx="950" cy="14" r="7" fill="#1565c0"/><path d="M50 14C68 98 100 126 150 126L150 14C170 83 205 106 260 106L260 14C282 70 322 88 385.0 88L385.0 14C408 57 450 71 515.0 71L515.0 14C539 46 582 56 650 56L650 14C676 36 722 43 795.0 43L795.0 14C823 28 872 32 950 32L950 14C959 16 975 17 1000 17" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/></svg><ul class="steps" style="padding:0"><li style="left:5%"><b>1</b>сейчас</li><li style="left:15%"><b>2</b>через 20 минут</li><li style="left:26%"><b>3</b>через день</li><li style="left:38.5%"><b>4</b>через 3 дня</li><li style="left:51.5%"><b>5</b>через 7 дней</li><li style="left:65%"><b>6</b>через 14 дней</li><li style="left:79.5%"><b>7</b>через 30 дней</li><li style="left:95%"><b>8</b>через 60 дней</li></ul>
+<div class="two"><p>Если через 60 дней вы снова сделаете ошибку, слово или предложение уйдёт на такой же цикл — и так, пока ошибка не будет полностью устранена. Мы очень серьёзная компания и настроены сделать из вас машину английского языка. План исправления персональных ошибок в соответствии с графиком запоминания можно посмотреть на этой же вкладке во второй ее части или нажать сейчас <a class="l" href="#">на ссылке</a>.</p>
+<p>Информация ниже будет меняться после каждого нового урока, так как поступят новые данные о ваших персональных ошибках и недочетах и так будет до тех пор, пока мы вместе не сделаем ваш английский идеальным. Если вы не планируете новые занятия, то информация ниже обновлена не будет, но все найденные на данный момент ошибки и недочеты будут системно и до конца отработаны на вкладке «График запоминания».</p></div></div>
+<div class="tg"><div>Напоминать о «Графике запоминания» в Telegram<small>Если вы не очень серьёзно настроены улучшить свой английский, то напоминания в Telegram можно отключить здесь.</small></div><button class="sw" role="switch" aria-checked="true" aria-label="Напоминания в Telegram"></button></div>
+<p class="after">После последнего урока получена следующая информация</p>
+<section><header><h2>Рекомендации преподавателя</h2><p>Личные советы по вашему английскому</p><div class="score"><b id="s1">33,33%</b>оценка</div></header><div>
+<div class="rec"><p>Старайтесь отвечать полными предложениями — так вы быстрее выйдете на свободную речь.</p><div class="ans"><label><input type="radio" name="r1" checked>Да, буду выполнять</label><label><input type="radio" name="r1">Нет, даже не мечтайте, не буду выполнять!</label></div></div>
+<div class="rec"><p>Обратите внимание на порядок слов в вопросах: вспомогательный глагол всегда стоит перед подлежащим.</p><div class="ans"><label><input type="radio" name="r2" >Да, буду выполнять</label><label><input type="radio" name="r2">Нет, даже не мечтайте, не буду выполнять!</label></div></div>
+<div class="rec"><p>Смотрите один короткий сериал на английском с субтитрами 15 минут в день.</p><div class="ans"><label><input type="radio" name="r3" >Да, буду выполнять</label><label><input type="radio" name="r3">Нет, даже не мечтайте, не буду выполнять!</label></div></div></div></section>
+<section><header><h2>Лексика</h2><p>Слова, в которых вы ошиблись или не знали</p><div class="score"><b>—</b>оценка</div></header><div>
+<p class="note">Прочитайте отображаемые слова и их переводы, а потом закрепите их в упражнениях. После этого данные слова перейдут в раздел «График запоминания», чтобы знать их гарантированно.</p>
+<ul class="words"><li><b>borrow</b><span>брать взаймы</span></li><li><b>reliable</b><span>надёжный</span></li><li><b>deadline</b><span>крайний срок</span></li><li><b>achieve</b><span>достигать</span></li><li><b>suggest</b><span>предлагать</span></li></ul>
+<div class="tests"><div class="tc"><h3>WORDS</h3><p>Учим слова</p><small>Время выполнения: х часов х минут</small><button>НАЧАТЬ »</button></div><div class="tc t"><h3>WORDS TEST</h3><p>Учим слова (тест)</p><small>Время выполнения: х часов х минут</small><button>НАЧАТЬ »</button></div></div></div></section>
+<section><header><h2>Ошибки или затруднения в разговорной речи</h2><div class="score"><b>—</b>оценка</div></header><div>
+<p class="note">Здесь собраны ошибки в предложениях и затруднения, которые были во время разговора по-английски. Правильные варианты необходимо закрепить в упражнениях ниже. После этого предложения перейдут в раздел «График запоминания», чтобы знать их гарантированно и использовать на лету.</p>
+<ul class="err"><li><s>She don't like coffee.</s><b>She <em>doesn't</em> like coffee.</b><small>шаг 1 из 8</small></li><li><s>He go to work every day.</s><b>He <em>goes</em> to work every day.</b><small>шаг 3 из 8</small></li></ul>
+<div class="tests"><div class="tc"><h3>GRAMMAR</h3><p>Грамматика</p><small>Время выполнения: х часов х минут</small><button>НАЧАТЬ »</button></div><div class="tc t"><h3>GRAMMAR TEST</h3><p>Грамматика (тест)</p><small>Время выполнения: х часов х минут</small><button>НАЧАТЬ »</button></div></div></div></section>
+<section><header><h2>Объяснение грамматики</h2><p>Грамматика, которую стоит освежить. Не попадёт в раздел «График запоминания», но при необходимости будет добавляться преподавателем снова и снова. Можно не только читать, но и слушать, если нажать на кнопке ниже.</p><button class="listen"><svg width="13" height="14" viewBox="0 0 13 14"><path d="M1 1l11 6-11 6z" fill="currentColor"/></svg>Послушать</button><div class="score"><b>—</b>оценка</div></header><div>
+<div class="gr"><h3>Present Simple: he / she / it</h3><p>К глаголу добавляем <b>-s / -es</b>:</p><i>she work<mark>s</mark></i><p>В отрицании и вопросе нужен <b>does</b>, а глагол остаётся без -s:</p><i>She <mark>doesn't</mark> work.</i></div>
+<div class="tests"><div class="tc"><h3>GRAMMAR</h3><p>Грамматика</p><small>Время выполнения: х часов х минут</small><button>НАЧАТЬ »</button></div><div class="tc t"><h3>GRAMMAR TEST</h3><p>Грамматика (тест)</p><small>Время выполнения: х часов х минут</small><button>НАЧАТЬ »</button></div></div></div></section>
+<p class="tot">Следующее повторение — через 20 минут на вкладке «График запоминания», дальнейшее повторение будет происходить там, а вся информация на данной вкладке будет заменена на новую после нового урока.</p>
+</main></div><script>
+document.querySelectorAll('.ans input').forEach(i=>i.onchange=()=>{const r=[...document.querySelectorAll('.ans')],y=r.filter(a=>a.querySelector('input').checked).length;document.getElementById('s1').textContent=String(Math.round(y/r.length*1e4)/100).replace('.',',')+'%'});
+document.querySelector('.sw').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')};
+document.querySelector('.listen').onclick=()=>{const v=speechSynthesis;if(v.speaking){v.cancel();return}const u=new SpeechSynthesisUtterance(document.querySelector('.gr').innerText);u.lang='ru-RU';v.speak(u)};
+document.querySelectorAll('a[href="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('n2').hidden=false;document.querySelector('.tabs').scrollIntoView({block:'center'})});
+</script></body></html>
